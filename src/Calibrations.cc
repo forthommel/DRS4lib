@@ -6,6 +6,14 @@ Calibrations::Calibrations(const std::string& path, const std::string& filename_
     : base_path_(path), filename_base_path_(filename_base_path) {}
 
 const ModuleCalibrations& Calibrations::addModuleCalibrations(size_t module_id,
+                                                              const std::string& binary_calib_file,
+                                                              size_t sampling_frequency_id) {
+  auto& module_calib = modules_calibrations_[module_id];
+  module_calib.loadCaenBinaryModuleCalibrations(binary_calib_file, sampling_frequency_id);
+  return module_calib;
+}
+
+const ModuleCalibrations& Calibrations::addModuleCalibrations(size_t module_id,
                                                               size_t num_groups,
                                                               size_t num_channels,
                                                               bool legacy_format) {

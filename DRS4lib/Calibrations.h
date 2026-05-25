@@ -16,6 +16,9 @@ namespace drs4 {
                                                     size_t num_groups = 2,
                                                     size_t num_channels = 8,
                                                     bool legacy_format = false);
+    const ModuleCalibrations& addModuleCalibrations(size_t module_id,
+                                                    const std::string& binary_calib_file,
+                                                    size_t sampling_frequency_id);
     const ModuleCalibrations& moduleCalibrations(size_t module_id) const;
 
   private:

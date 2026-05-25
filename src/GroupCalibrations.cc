@@ -1,5 +1,6 @@
 #include <fstream>
 #include <iostream>  //FIXME
+#include <numeric>
 #include <sstream>
 
 #include "DRS4lib/GroupCalibrations.h"
@@ -11,6 +12,22 @@ GroupCalibrations::GroupCalibrations(size_t num_channels, const std::string& pat
   loadVoltageCalibrations();
   loadSampleCalibrations();
   loadTimeCalibrations();
+}
+
+GroupCalibrations::GroupCalibrations(size_t num_channels, const GroupCalibrationStruct& calib)
+    : legacy_format_(false),
+      channels_calibrations_(num_channels + 1),
+      tcal_dV_(calib.time, calib.time + GroupCalibrationStruct::kMaxNumSamples),
+      tcal_(GroupCalibrationStruct::kMaxNumSamples),
+      dV_sum_(std::accumulate(tcal_dV_.begin(), tcal_dV_.end(), 0.f)) {
+  for (size_t ich = 0; ich < GroupCalibrationStruct::kMaxNumChannels; ++ich)
+    for (size_t ismp = 0; ismp < GroupCalibrationStruct::kMaxNumSamples; ++ismp) {
+      channels_calibrations_.at(ich).calibSample()[ismp] = calib.nsample[ich][ismp];
+      channels_calibrations_.at(ich).offMean()[ismp] = calib.cell[ich][ismp];
+    }
+  tcal_[0] = 0;
+  for (size_t i = 1; i < tcal_dV_.size(); ++i)
+    tcal_[i] = tcal_dV_.at(i) - tcal_dV_.at(i - 1);
 }
 
 void GroupCalibrations::loadVoltageCalibrations(const std::string& postfix) {

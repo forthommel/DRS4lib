@@ -13,6 +13,8 @@ namespace drs4 {
 
     friend std::ostream& operator<<(std::ostream&, const ModuleCalibrations&);
 
+    void loadCaenBinaryModuleCalibrations(const std::string& path, size_t sampling_frequency_id);
+
     void addGroupCalibrations(size_t num_channels, const std::string& path, bool new_format = false);
     const GroupCalibrations& groupCalibrations(size_t) const;
 
