@@ -1,7 +1,7 @@
 #ifndef DRS4lib_InputParser_h
 #define DRS4lib_InputParser_h
 
-// C++ includes
+#include <algorithm>
 #include <string>
 #include <vector>
 
