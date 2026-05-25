@@ -17,7 +17,7 @@ namespace drs4 {
 
     friend std::ostream& operator<<(std::ostream&, const GroupCalibrations&);
 
-    double timeCalibration(size_t) const;
+    float timeCalibration(size_t) const;
     const ChannelCalibrations& channelCalibrations(size_t) const;
 
   private:
@@ -25,9 +25,9 @@ namespace drs4 {
     const bool legacy_format_;
 
     std::vector<ChannelCalibrations> channels_calibrations_;
-    std::vector<double> tcal_dV_;
-    std::vector<double> tcal_;
-    double dV_sum_{0.};
+    std::vector<float> tcal_dV_;
+    std::vector<float> tcal_;
+    float dV_sum_{0.};
   };
 }  // namespace drs4
 

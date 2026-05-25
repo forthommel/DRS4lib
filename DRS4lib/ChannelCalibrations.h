@@ -11,10 +11,10 @@ namespace drs4 {
   public:
     ChannelCalibrations() = default;
 
-    const std::unordered_map<size_t, double>& offMean() const { return off_mean_; }
-    std::unordered_map<size_t, double>& offMean() { return off_mean_; }
-    const std::unordered_map<size_t, double>& calibSample() const { return calib_sample_; }
-    std::unordered_map<size_t, double>& calibSample() { return calib_sample_; }
+    const std::unordered_map<size_t, int16_t>& offMean() const { return off_mean_; }
+    std::unordered_map<size_t, int16_t>& offMean() { return off_mean_; }
+    const std::unordered_map<size_t, int8_t>& calibSample() const { return calib_sample_; }
+    std::unordered_map<size_t, int8_t>& calibSample() { return calib_sample_; }
 
     void calibrate(uint16_t start_index_cell,
                    const std::vector<uint16_t>& input_raw_samples,
@@ -23,9 +23,9 @@ namespace drs4 {
     friend std::ostream& operator<<(std::ostream&, const ChannelCalibrations&);
 
   private:
-    static constexpr double coeff_ = 1. / 4095.;
-    std::unordered_map<size_t, double> off_mean_;
-    std::unordered_map<size_t, double> calib_sample_;
+    static constexpr float coeff_ = 1.f / 4095.f;
+    std::unordered_map<size_t, int16_t> off_mean_;
+    std::unordered_map<size_t, int8_t> calib_sample_;
   };
 }  // namespace drs4
 

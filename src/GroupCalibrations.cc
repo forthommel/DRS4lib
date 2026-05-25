@@ -101,7 +101,7 @@ void GroupCalibrations::loadTimeCalibrations(const std::string& postfix) {
       }
     }
   }
-  tcal_ = std::vector<double>{0.};
+  tcal_ = std::vector{0.f};
   for (size_t i = 1; i < tcal_dV_.size(); ++i)
     tcal_.emplace_back(tcal_dV_.at(i) - tcal_dV_.at(i - 1));
 }
@@ -112,7 +112,7 @@ const ChannelCalibrations& GroupCalibrations::channelCalibrations(size_t ich) co
   return channels_calibrations_.at(ich);
 }
 
-double GroupCalibrations::timeCalibration(size_t ismp) const {
+float GroupCalibrations::timeCalibration(size_t ismp) const {
   if (ismp >= tcal_.size())
     throw std::runtime_error("Failed to retrieve time calibration for sample '" + std::to_string(ismp) + "'.");
   return tcal_.at(ismp);
