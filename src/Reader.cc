@@ -23,6 +23,7 @@ void Reader::setFilename(const std::string& filename, size_t module_id) {
 void Reader::reset() {
   for (auto& [module_id, file_reader] : files_readers_)
     file_reader.reset();
+  invalid_event_ids_.clear();
 }
 
 bool Reader::next(GlobalEvent& event) {

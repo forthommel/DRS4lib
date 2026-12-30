@@ -18,7 +18,7 @@ namespace drs4 {
     void addModule(const std::string& filename, size_t module_id = 0, const ModuleCalibrations& = ModuleCalibrations());
 
     void setFilename(const std::string& filename, size_t module_id = 0);
-    void reset();
+    void reset();  ///< return to the first event for all modules
     bool next(GlobalEvent&);
 
     inline const std::vector<size_t>& invalidEventIds() const { return invalid_event_ids_; }
