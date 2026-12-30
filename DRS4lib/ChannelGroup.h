@@ -27,10 +27,10 @@ namespace drs4 {
     inline double triggerTime() const { return trigger_time_tag_multiplier_ * triggerTimeTag(); }
 
     inline void setTimes(const std::vector<double>& times) { times_ = times; }
-    inline const std::vector<double> times() const { return times_; }
+    inline const std::vector<double>& times() const { return times_; }
 
     void setChannelWaveform(size_t channel_id, const Waveform& waveform);
-    inline const std::unordered_map<size_t, Waveform> waveforms() const { return channel_waveforms_; }
+    inline const std::unordered_map<size_t, Waveform>& waveforms() const { return channel_waveforms_; }
 
   private:
     static constexpr double trigger_time_tag_multiplier_ = 8.5e-9;  ///< trigger time multiplier (in s)

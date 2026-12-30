@@ -30,7 +30,7 @@ namespace drs4 {
 
     inline void clear() { module_events_.clear(); }
     inline void setModuleEvent(size_t module_id, const Event& event) { module_events_[module_id] = event; }
-    inline const std::unordered_map<size_t, Event> moduleEvents() const { return module_events_; }
+    inline const std::unordered_map<size_t, Event>& moduleEvents() const { return module_events_; }
 
   private:
     std::unordered_map<size_t, Event> module_events_;
