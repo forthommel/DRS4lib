@@ -19,7 +19,7 @@ namespace drs4 {
     static void wordsUnpacker(const std::array<uint32_t, 3>& words, std::array<uint16_t, 8>& samples);
 
     void setFilename(const std::string&);
-    void reset();
+    void reset();  ///< return to the first event in file
     void rewind(size_t = 1);
     bool next(Event& event);
 

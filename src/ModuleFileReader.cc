@@ -16,7 +16,12 @@ void ModuleFileReader::setFilename(const std::string& filename) {
     throw std::runtime_error("!USAGE! Input file '" + filename + "' does not exist. Please enter valid file name");
 }
 
-void ModuleFileReader::reset() { file_.clear(); }
+void ModuleFileReader::reset() {
+  file_.clear();
+  if (file_.is_open())
+    file_.seekg(0);
+  previous_position_ = 0;
+}
 
 void ModuleFileReader::rewind(size_t num_payloads) {
   if (num_payloads != 1) {
