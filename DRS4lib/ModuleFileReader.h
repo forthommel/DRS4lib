@@ -21,7 +21,7 @@ namespace drs4 {
     void setFilename(const std::string&);
     void reset();  ///< return to the first event in file
     void rewind(size_t = 1);
-    bool next(Event& event);
+    bool next(Event& event);  ///< read the next event, return false if no complete event is left in file
 
     std::streampos currentPosition() const { return previous_position_; }
 

@@ -34,12 +34,21 @@ void ModuleFileReader::rewind(size_t num_payloads) {
 
 bool ModuleFileReader::next(Event& event) {
   // check for end of files
-  if (file_.eof())
+  if (!file_.good())
     return false;
 
   previous_position_ = file_.tellg();
 
   file_.read(reinterpret_cast<char*>(event_header_words_.data()), sizeof(event_header_words_));
+  if (file_.eof() && file_.gcount() == 0)  // no more events in file
+    return false;
+  const auto truncated_event = [this] {
+    std::cerr << "!WARNING! Incomplete event found at position " << previous_position_
+              << ". Stopping the readout of this file." << std::endl;
+    return false;
+  };
+  if (!file_)
+    return truncated_event();
   event.setHeader(EventHeader(event_header_words_));
   Waveform channel_waveform;
 
@@ -51,7 +60,8 @@ bool ModuleFileReader::next(Event& event) {
       continue;
     // Read group header
     uint32_t header_payload;
-    file_.read(reinterpret_cast<char*>(&header_payload), sizeof(uint32_t));
+    if (!file_.read(reinterpret_cast<char*>(&header_payload), sizeof(uint32_t)))
+      return truncated_event();
     auto& group_info = event.setGroup(group, ChannelGroup(header_payload));
     const auto tcn = group_info.startIndexCell();
 
@@ -92,6 +102,9 @@ bool ModuleFileReader::next(Event& event) {
       }
     }
 
+    if (!file_)
+      return truncated_event();
+
     // Trigger channel
     auto& trigger_samples = channel_samples.emplace_back(std::vector<uint16_t>(nsample, 0));
     if (group_info.triggerChannel()) {
@@ -117,7 +130,8 @@ bool ModuleFileReader::next(Event& event) {
     {  // Read group trailer (unused)
        //FIXME handle extended group trigger time tag on 60-bit word
       uint32_t trailer_payload;
-      file_.read(reinterpret_cast<char*>(&trailer_payload), sizeof(uint32_t));
+      if (!file_.read(reinterpret_cast<char*>(&trailer_payload), sizeof(uint32_t)))
+        return truncated_event();
       group_info.setTriggerTimeTag(trailer_payload & 0x3fffffff);
     }
   }
